@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HELLO 2027 — Dreamy Galaxy Countdown</title>
+<meta name="description" content="HELLO 2027 — a dreamy galaxy countdown. Write a letter to 2026, make a wish for 2027, and watch the fireworks at midnight.">
+<meta name="theme-color" content="#07061a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="HELLO 2027 — Dreamy Galaxy Countdown">
+<meta property="og:description" content="Say goodbye to 2026 and hello to 2027. Letters, wishes, a time capsule and midnight fireworks.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%A8%3C/text%3E%3C/svg%3E">
+<meta name="description" content="A dreamy galaxy countdown to 2027. Write a letter to 2026, make a wish, and share it.">
+<meta name="theme-color" content="#07061a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300&family=Prompt:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07061a;--ink:#f2f0ff;--mute:#b4b0dc;--vio:#7c5cff;--ind:#3a4bff;--sky:#5ad1ff;--lil:#c9a7ff;--g:rgba(255,255,255,.07);--gb:rgba(255,255,255,.15);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
+*,*::before,*::after{box-sizing:inherit;font-variant-numeric:lining-nums tabular-nums!important;font-feature-settings:"lnum" 1,"tnum" 1!important}
+body{margin:0;min-height:100vh;color:var(--ink);font:300 16px/1.65 Prompt,Sarabun,"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;overflow-x:hidden;background:radial-gradient(120% 80% at 15% 0,#1f1558 0,transparent 60%),radial-gradient(100% 70% at 95% 100%,#0c2c70 0,transparent 55%),var(--bg) fixed}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:rgba(7,6,26,.6);backdrop-filter:blur(16px)}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+#bg{z-index:0}#fx{z-index:50;pointer-events:none}
+.neb{position:fixed;inset:-20%;z-index:0;pointer-events:none;background:radial-gradient(40% 35% at 25% 30%,rgba(124,92,255,.28),transparent 70%),radial-gradient(35% 30% at 75% 65%,rgba(58,75,255,.25),transparent 70%),radial-gradient(25% 25% at 60% 15%,rgba(90,209,255,.16),transparent 70%);animation:drift 30s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(4%,3%,0) rotate(6deg) scale(1.08)}}
+.glass{background:var(--g);border:1px solid var(--gb);border-radius:24px;backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);box-shadow:0 10px 40px rgba(10,6,50,.45),inset 0 1px 0 rgba(255,255,255,.12)}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:rgba(7,6,26,.6);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--gb);padding:8px clamp(12px,3vw,32px)}
+.row{display:flex;gap:8px;align-items:center;overflow-x:auto;scrollbar-width:none;padding:3px 0}
+.row::-webkit-scrollbar{display:none}
+.brand{font:500 1.25rem 'Cormorant Garamond',serif;letter-spacing:.08em;white-space:nowrap;margin-right:auto;padding-right:10px}
+.btn{font:400 .88rem Prompt,sans-serif;color:var(--ink);white-space:nowrap;cursor:pointer;background:linear-gradient(135deg,rgba(124,92,255,.6),rgba(58,75,255,.5));border:1px solid var(--gb);border-radius:999px;padding:.55em 1.1em;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(124,92,255,.5)}
+.btn.ghost{background:var(--g)}
+.btn[aria-pressed=true]{background:linear-gradient(135deg,var(--vio),var(--sky));color:#07061a}
+.btn[hidden]{display:none}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.tabs .btn[aria-current=true]{background:linear-gradient(135deg,var(--vio),var(--sky));color:#07061a;font-weight:500}
+main{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:clamp(16px,4vw,40px)}
+.view{display:none}.view.on{display:block;animation:fade .6s ease}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}}
+.hero{text-align:center;padding-top:clamp(8px,4vh,48px)}
+h1{margin:.1em 0;font:300 italic clamp(3rem,12vw,7rem)/1 'Cormorant Garamond',serif;letter-spacing:.03em;background:linear-gradient(120deg,var(--sky),var(--lil) 55%,#fff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 24px rgba(124,92,255,.55))}
+h2{font:500 clamp(1.6rem,5vw,2.4rem)/1.2 'Cormorant Garamond',Prompt,serif;margin:0 0 .3em}
+.sub{color:var(--mute);margin:0}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,2vw,20px);max-width:760px;margin:clamp(24px,5vh,48px) auto}
+.u{padding:clamp(14px,3vw,28px) 4px;text-align:center}
+.u b{display:block;font:200 clamp(2.1rem,8vw,4.6rem)/1.1 Prompt,sans-serif;letter-spacing:.02em}
+.u b.p{animation:pulse .4s}
+@keyframes pulse{50%{color:var(--sky);text-shadow:0 0 20px var(--sky)}}
+.u span{font-size:.8rem;color:var(--mute)}
+#y27,#endmsg{display:none}
+#count.new .grid{display:none}
+#count.new #y27{display:block;font:200 clamp(5rem,24vw,13rem)/1.1 Prompt,sans-serif;letter-spacing:.02em;margin:.1em 0;background:linear-gradient(120deg,var(--sky),#fff,var(--lil));-webkit-background-clip:text;background-clip:text;color:transparent;animation:glow 2.5s ease-in-out infinite alternate}
+#count.new #endmsg{display:block;font:300 italic clamp(1.4rem,5vw,2.4rem) 'Cormorant Garamond',serif;color:var(--lil);margin-bottom:1.5rem}
+@keyframes glow{from{filter:drop-shadow(0 0 14px rgba(90,209,255,.4))}to{filter:drop-shadow(0 0 40px rgba(201,167,255,.8))}}
+.cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.card{padding:clamp(18px,3.5vw,32px);margin-bottom:16px}
+.fld{display:block;margin:0 0 1rem}.fld span{display:block;margin-bottom:.3rem;color:var(--sky);font-weight:400}
+textarea,input[type=text],input[type=date]{width:100%;font:inherit;color:var(--ink);background:rgba(8,6,32,.5);border:1px solid var(--gb);border-radius:14px;padding:.7em .9em;resize:vertical;color-scheme:dark}
+textarea:focus,input:focus{border-color:var(--lil);outline:none;box-shadow:0 0 0 3px rgba(201,167,255,.2)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:1rem}
+.hint{font-size:.85rem;color:var(--mute);margin:.8rem 0 0}
+#lread h3{font:300 italic 2rem 'Cormorant Garamond',serif;margin:0 0 1rem}
+#lread h4{margin:1.2rem 0 .2rem;color:var(--sky);font-weight:400}
+#lread p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}#lread small{display:block;margin-top:1.5rem;color:var(--mute)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;align-items:start}
+.gen{min-height:3.2em;margin:.8rem 0;padding:.8em 1em;border-radius:14px;background:rgba(124,92,255,.15);border:1px dashed var(--gb);color:var(--lil)}
+ul{list-style:none;margin:1rem 0 0;padding:0}
+li{display:flex;align-items:center;gap:10px;padding:.55em 0;border-bottom:1px solid var(--gb)}
+li label{flex:1;cursor:pointer;overflow-wrap:anywhere}li.done label{text-decoration:line-through;opacity:.55}
+.x{background:none;border:0;color:var(--mute);font-size:1.3rem;cursor:pointer;line-height:1;padding:4px 8px;border-radius:8px}.x:hover{color:#fff;background:var(--g)}
+#wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px;margin-top:1rem}
+.note{margin:0;padding:1em 1.1em;position:relative;border-radius:16px;background:linear-gradient(160deg,rgba(124,92,255,.25),rgba(90,209,255,.12));border:1px solid var(--gb);transform:rotate(var(--r,0deg))}
+.note p{margin:0 1.2em .4em 0;overflow-wrap:anywhere}.note small{color:var(--mute)}.nacts{display:flex;gap:2px;margin-top:.3rem}#lform .fld span::before{content:'✦ '}select.btn{appearance:none;-webkit-appearance:none;text-align:center}
+.empty{color:var(--mute)}
+#ov{position:fixed;inset:0;z-index:40;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(circle,rgba(20,10,70,.78),rgba(5,4,20,.92))}
+#ov.on{display:flex;animation:fade 1s}
+#ov h2{font:300 italic clamp(3.4rem,15vw,9rem)/1 'Cormorant Garamond',serif;background:linear-gradient(120deg,var(--sky),#fff,var(--lil));-webkit-background-clip:text;background-clip:text;color:transparent;animation:glow 2s infinite alternate}
+#ov p{font:300 italic clamp(1.4rem,5vw,2.6rem) 'Cormorant Garamond',serif;color:var(--lil);margin:.3em 0 1.6rem}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:60;transform:translate(-50%,20px);opacity:0;pointer-events:none;max-width:min(92vw,460px);text-align:center;padding:.7em 1.2em;border-radius:16px;background:rgba(20,14,70,.88);border:1px solid var(--gb);backdrop-filter:blur(14px);transition:.35s}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+h1,h2,.brand,#y27,#count.new #y27,#ov h2{font-variant-numeric:lining-nums;font-feature-settings:'lnum' 1}
+.u b{font-weight:500;font-variant-numeric:lining-nums tabular-nums;font-feature-settings:'lnum' 1,'tnum' 1}
+@media(max-width:560px){.btn{font-size:.8rem}.glass{border-radius:20px}}
+@media(prefers-reduced-motion:reduce){*,.neb{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="neb"></div><canvas id="bg"></canvas><canvas id="fx"></canvas>
+
+<header class="top">
+  <div class="row"><span class="brand">HELLO 2027</span>
+    <button class="btn ghost" id="bMusic" type="button" aria-pressed="false">♪ Music: Off</button>
+    <button class="btn ghost" id="bSurprise" type="button">✦ Surprise Me</button>
+    <button class="btn ghost" id="bFire" type="button">✺ Fireworks</button>
+    <button class="btn ghost" id="bConf" type="button">❋ Confetti</button>
+    <button class="btn ghost" id="bFull" type="button">⛶ Fullscreen</button>
+    <button class="btn ghost" id="bPrev" type="button">▶ Preview 2027</button>
+    <select class="btn ghost" id="lang" aria-label="Language"><option value="th">ไทย</option><option value="en">English</option><option value="zh">中文</option><option value="es">Español</option></select>
+  </div>
+  <nav class="row tabs" aria-label="เมนูหลัก">
+    <button class="btn ghost" type="button" data-v="count">Countdown</button>
+    <button class="btn ghost" type="button" data-v="goodbye">Goodbye 2026</button>
+    <button class="btn ghost" type="button" data-v="hello">Hello 2027</button>
+    <button class="btn ghost" type="button" data-v="capsule">Time Capsule</button>
+  </nav>
+</header>
+
+<main>
+<!-- COUNTDOWN -->
+<section class="view hero" id="v-count"><div id="count">
+  <p class="sub">นับถอยหลังสู่ 1 มกราคม 2027</p>
+  <h1>HELLO 2027</h1>
+  <div class="grid" id="grid" role="timer" aria-live="off">
+    <div class="u glass"><b id="d">00</b><span>วัน</span></div>
+    <div class="u glass"><b id="h">00</b><span>ชั่วโมง</span></div>
+    <div class="u glass"><b id="m">00</b><span>นาที</span></div>
+    <div class="u glass"><b id="s">00</b><span>วินาที</span></div>
+  </div>
+  <div id="y27">2027</div>
+  <p id="endmsg">A New Chapter Begins.</p>
+  <div class="cta">
+    <button class="btn" type="button" data-go="goodbye">เขียนจดหมายถึงปี 2026</button>
+    <button class="btn" type="button" data-go="hello">ตั้งคำอธิษฐานปี 2027</button>
+    <button class="btn" type="button" id="bShare">Share to Instagram</button>
+    <select class="btn ghost fmt" aria-label="Instagram"><option value="story">IG Story 9:16</option><option value="post">IG Post 4:5</option></select>
+  </div>
+  <div class="card glass" style="margin-top:2rem"><h2>ข้อมูลของคุณ</h2><p class="sub">สำรองหรือล้างข้อมูลที่เก็บไว้ในเครื่องนี้</p>
+    <div class="cta" style="margin-top:1rem"><button class="btn ghost" id="bExport" type="button">Export Backup</button><button class="btn ghost" id="bImport" type="button">Import Backup</button><button class="btn ghost" id="bClear" type="button">Clear All Data</button></div>
+    <input type="file" id="fImp" accept="application/json,.json" hidden></div>
+</div></section>
+
+<!-- GOODBYE 2026 -->
+<section class="view" id="v-goodbye">
+  <div class="card glass">
+    <h2>Goodbye 2026</h2>
+    <p class="sub">เขียนจดหมายถึงปีที่กำลังจะผ่านไป ข้อมูลถูกเก็บไว้ในเครื่องของคุณเท่านั้น</p>
+    <div id="lform" style="margin-top:1.4rem"></div>
+    <div id="lread" hidden style="margin-top:1.4rem"></div>
+    <div class="acts">
+      <button class="btn" id="bSave" type="button">Save My Letter</button>
+      <button class="btn ghost" id="bRead" type="button">Read My Letter</button>
+      <button class="btn ghost" id="bEdit" type="button" hidden>Edit My Letter</button>
+      <button class="btn ghost" id="bPdf" type="button">Download as PDF</button>
+      <button class="btn" id="bRelease" type="button">Release My Memories</button>
+      <button class="btn ghost" id="bDel" type="button">Delete Letter</button>
+    </div>
+    <p class="hint">Release My Memories ทำให้ตัวหนังสือลอยกลายเป็นดวงดาว จดหมายที่บันทึกไว้ยังอยู่ครบ</p>
+  </div>
+</section>
+
+<!-- HELLO 2027 -->
+<section class="view" id="v-hello">
+  <div class="cols">
+    <div class="card glass"><h2>คำอธิษฐาน</h2>
+      <label class="fld"><span>เขียนคำอธิษฐานของคุณ</span><textarea id="wish" rows="4" maxlength="280" placeholder="ขอให้ปี 2027…"></textarea></label>
+      <div class="gen" id="gen" aria-live="polite">กด Wish Generator เพื่อสุ่มคำอธิษฐาน</div>
+      <div class="acts">
+        <button class="btn" id="bWish" type="button">Send to the Stars</button>
+        <button class="btn ghost" id="bGen" type="button">Wish Generator</button>
+        <button class="btn ghost" id="bUse" type="button" hidden>ใช้ข้อความนี้</button>
+      </div>
+    </div>
+    <div class="card glass"><h2>เป้าหมายปี 2027</h2>
+      <label class="fld"><span>เพิ่มเป้าหมาย</span><input type="text" id="goal" maxlength="120" placeholder="เช่น วิ่ง 10 กิโลเมตร"></label>
+      <button class="btn" id="bGoal" type="button">Add Goal</button>
+      <p class="hint" id="gstat"></p><ul id="goals"></ul>
+    </div>
+  </div>
+  <div class="card glass"><h2>Wish Wall</h2><p class="sub">คำอธิษฐานที่คุณบันทึกไว้ในเครื่องนี้</p>
+    <select class="btn ghost fmt" aria-label="Instagram" style="margin-top:.8rem"><option value="story">IG Story 9:16</option><option value="post">IG Post 4:5</option></select><div id="wall"></div></div>
+</section>
+
+<!-- TIME CAPSULE -->
+<section class="view" id="v-capsule">
+  <div class="card glass"><h2>Time Capsule</h2><p class="sub">ฝากข้อความถึงตัวเองในอนาคต แล้วเปิดได้เมื่อถึงวันที่กำหนด</p>
+    <label class="fld" style="margin-top:1.2rem"><span>ข้อความ</span><textarea id="ctext" rows="4" maxlength="1500" placeholder="ถึงฉันในอนาคต…"></textarea></label>
+    <label class="fld"><span>วันที่เปิดได้</span><input type="date" id="cdate"></label>
+    <button class="btn" id="bSeal" type="button">Seal Capsule</button>
+    <ul id="caps"></ul>
+  </div>
+</section>
+</main>
+
+<div id="ov" role="dialog" aria-modal="true" aria-label="HELLO 2027">
+  <h2>HELLO 2027</h2><p>A New Chapter Begins.</p>
+  <button class="btn" id="ovClose" type="button">เริ่มต้นปีใหม่</button>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(()=>{'use strict';
+/* ===== Helpers ===== */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const R=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0],clamp=v=>Math.max(0,Math.min(1,v));
+const el=(t,o={},...k)=>{const e=document.createElement(t);for(const x in o)x in e?e[x]=o[x]:e.setAttribute(x,o[x]);e.append(...k);return e};
+const TARGET=new Date(2027,0,1,0,0,0).getTime();
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let seg=window.Intl&&Intl.Segmenter?new Intl.Segmenter('th',{granularity:'word'}):null;
+let tt;function toast(m,x=''){const t=$('#toast');t.textContent=tr(m)+(x?' '+x:'');t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3400)}
+
+/* ===== i18n: th / en / zh / es (keys are the Thai or English source text) ===== */
+const LOC={th:'th-TH',en:'en-US',zh:'zh-CN',es:'es-ES'};let lang='th';
+const T={
+'♪ Music: On':['♪ Music: On','♪ 音乐：开','♪ Música: Sí'],'♪ Music: Off':['♪ Music: Off','♪ 音乐：关','♪ Música: No'],
+'✦ Surprise Me':['✦ Surprise Me','✦ 给我惊喜','✦ Sorpréndeme'],'✺ Fireworks':['✺ Fireworks','✺ 烟花','✺ Fuegos artificiales'],'❋ Confetti':['❋ Confetti','❋ 彩纸','❋ Confeti'],
+'⛶ Fullscreen':['⛶ Fullscreen','⛶ 全屏','⛶ Pantalla completa'],'⛶ Exit Fullscreen':['⛶ Exit Fullscreen','⛶ 退出全屏','⛶ Salir de pantalla completa'],'▶ Preview 2027':['▶ Preview 2027','▶ 预览 2027','▶ Vista previa 2027'],
+'Countdown':['Countdown','倒计时','Cuenta atrás'],'Goodbye 2026':['Goodbye 2026','告别 2026','Adiós 2026'],'Hello 2027':['Hello 2027','你好 2027','Hola 2027'],'Time Capsule':['Time Capsule','时间胶囊','Cápsula del tiempo'],
+'นับถอยหลังสู่ 1 มกราคม 2027':['Counting down to January 1, 2027','倒计时至 2027 年 1 月 1 日','Cuenta atrás hasta el 1 de enero de 2027'],
+'วัน':['Days','天','Días'],'ชั่วโมง':['Hours','小时','Horas'],'นาที':['Minutes','分钟','Minutos'],'วินาที':['Seconds','秒','Segundos'],
+'A New Chapter Begins.':['A New Chapter Begins.','新的篇章开始了。','Comienza un nuevo capítulo.'],
+'เขียนจดหมายถึงปี 2026':['Write to 2026','写给 2026 的信','Escribe a 2026'],'ตั้งคำอธิษฐานปี 2027':['Make a 2027 wish','许下 2027 的愿望','Pide un deseo para 2027'],'เริ่มต้นปีใหม่':['Start the new year','开启新的一年','Empezar el año nuevo'],
+'Share to Instagram':['Share to Instagram','分享到 Instagram','Compartir en Instagram'],'แชร์ไป Instagram':['Share to Instagram','分享到 Instagram','Compartir en Instagram'],'กำลังสร้างการ์ด…':['Creating your card…','正在生成卡片…','Creando tu tarjeta…'],'บันทึกรูปแล้ว เปิด Instagram แล้วเลือกรูปนี้เพื่อโพสต์':['Image saved. Open Instagram and pick it to post.','图片已保存。打开 Instagram 选择它即可发布。','Imagen guardada. Abre Instagram y elígela para publicar.'],'อีก {n} วัน':['{n} days to go','还有 {n} 天','Faltan {n} días'],
+'ข้อมูลของคุณ':['Your data','你的数据','Tus datos'],'สำรองหรือล้างข้อมูลที่เก็บไว้ในเครื่องนี้':['Back up or clear what is stored on this device','备份或清除保存在本设备上的数据','Haz una copia o borra lo guardado en este dispositivo'],
+'Export Backup':['Export Backup','导出备份','Exportar copia'],'Import Backup':['Import Backup','导入备份','Importar copia'],'Clear All Data':['Clear All Data','清除所有数据','Borrar todos los datos'],'Delete Letter':['Delete Letter','删除信件','Eliminar carta'],
+'แตะอีกครั้งเพื่อยืนยัน':['Tap again to confirm','再点一次确认','Toca otra vez para confirmar'],
+'เขียนจดหมายถึงปีที่กำลังจะผ่านไป ข้อมูลถูกเก็บไว้ในเครื่องของคุณเท่านั้น':['Write a letter to the year that is ending. Everything stays on your device.','给即将过去的这一年写一封信。内容只保存在你的设备上。','Escribe una carta al año que termina. Todo se queda en tu dispositivo.'],
+'Save My Letter':['Save My Letter','保存我的信','Guardar mi carta'],'Read My Letter':['Read My Letter','阅读我的信','Leer mi carta'],'Edit My Letter':['Edit My Letter','编辑我的信','Editar mi carta'],'Download as PDF':['Download as PDF','下载 PDF','Descargar PDF'],'Release My Memories':['Release My Memories','释放我的回忆','Liberar mis recuerdos'],
+'Release My Memories ทำให้ตัวหนังสือลอยกลายเป็นดวงดาว จดหมายที่บันทึกไว้ยังอยู่ครบ':['Release My Memories turns your words into stars. Your saved letter stays intact.','“释放我的回忆”会让文字化作星星，已保存的信不会丢失。','«Liberar mis recuerdos» convierte tus palabras en estrellas. Tu carta guardada se conserva.'],
+'สิ่งที่อยากขอบคุณในปี 2026':['What I am grateful for in 2026','2026 年想感谢的事','Lo que agradezco de 2026'],'ความทรงจำที่ดีที่สุด':['My best memory','最美好的回忆','Mi mejor recuerdo'],'เรื่องยาก ๆ ที่ผ่านมา':['The hard things I got through','走过的艰难时刻','Lo difícil que superé'],'บุคคลที่อยากขอบคุณ':['People I want to thank','想感谢的人','Personas a quienes quiero agradecer'],'ข้อความถึงตัวเองในอดีต':['A message to my past self','写给过去的自己','Un mensaje a mi yo del pasado'],'สิ่งที่อยากปล่อยวาง':['What I want to let go of','想放下的事','Lo que quiero soltar'],'ข้อความสุดท้ายก่อนบอกลาปี 2026':['My last words before saying goodbye to 2026','告别 2026 前的最后一句话','Mis últimas palabras antes de despedir 2026'],
+'ขอบคุณสำหรับ…':['Thank you for…','感谢…','Gracias por…'],'วันที่ยิ้มได้เต็มหัวใจ…':['The day I smiled with my whole heart…','那天我笑得发自内心…','El día que sonreí con todo el corazón…'],'สิ่งที่ผ่านมาได้แล้ว…':['What I managed to get through…','我已经熬过的事…','Lo que logré superar…'],'ขอบคุณที่อยู่ข้างกัน…':['Thank you for being by my side…','谢谢你一直陪着我…','Gracias por estar a mi lado…'],'ถึงฉันในวันที่ 1 มกราคม 2026…':['To me on January 1, 2026…','写给 2026 年 1 月 1 日的我…','Para mí el 1 de enero de 2026…'],'ฉันขอวางสิ่งนี้ไว้ตรงนี้…':['I leave this here…','我把这个留在这里…','Dejo esto aquí…'],'ลาก่อน 2026…':['Goodbye, 2026…','再见，2026…','Adiós, 2026…'],
+'ถึงปี 2026 ที่รัก':['Dear 2026,','亲爱的 2026：','Querido 2026:'],'บันทึกเมื่อ':['Saved on','保存于','Guardado el'],
+'คำอธิษฐาน':['Wishes','愿望','Deseos'],'เขียนคำอธิษฐานของคุณ':['Write your wish','写下你的愿望','Escribe tu deseo'],'ขอให้ปี 2027…':['May 2027…','愿 2027 年…','Que 2027…'],'กด Wish Generator เพื่อสุ่มคำอธิษฐาน':['Press Wish Generator for a random wish','点击“愿望生成器”随机获得一个愿望','Pulsa Generador de deseos para obtener uno al azar'],
+'Send to the Stars':['Send to the Stars','送给星星','Enviar a las estrellas'],'Wish Generator':['Wish Generator','愿望生成器','Generador de deseos'],'ใช้ข้อความนี้':['Use this wish','使用这个愿望','Usar este deseo'],
+'เป้าหมายปี 2027':['2027 goals','2027 年目标','Metas de 2027'],'เพิ่มเป้าหมาย':['Add a goal','添加目标','Añadir una meta'],'เช่น วิ่ง 10 กิโลเมตร':['e.g. run 10 km','例如：跑 10 公里','p. ej., correr 10 km'],'Add Goal':['Add Goal','添加目标','Añadir meta'],
+'Wish Wall':['Wish Wall','愿望墙','Muro de deseos'],'คำอธิษฐานที่คุณบันทึกไว้ในเครื่องนี้':['Wishes you saved on this device','保存在本设备上的愿望','Deseos guardados en este dispositivo'],
+'ฝากข้อความถึงตัวเองในอนาคต แล้วเปิดได้เมื่อถึงวันที่กำหนด':['Leave a message for your future self and open it on a date you choose.','给未来的自己留言，到你选定的日期再打开。','Deja un mensaje a tu yo del futuro y ábrelo en la fecha que elijas.'],
+'ข้อความ':['Message','留言','Mensaje'],'ถึงฉันในอนาคต…':['To my future self…','写给未来的我…','Para mi yo del futuro…'],'วันที่เปิดได้':['Opens on','开启日期','Se abre el'],'Seal Capsule':['Seal Capsule','封存胶囊','Sellar cápsula'],
+'สำเร็จแล้ว {a} จาก {b} ข้อ':['{a} of {b} goals done','已完成 {a}/{b} 个目标','{a} de {b} metas cumplidas'],'ยังไม่มีเป้าหมาย เพิ่มข้อแรกได้เลย':['No goals yet. Add your first one.','还没有目标，先添加第一个吧。','Aún no hay metas. Añade la primera.'],
+'ยังไม่มีคำอธิษฐาน เขียนข้อแรกแล้วส่งขึ้นดวงดาวได้เลย':['No wishes yet. Write the first and send it to the stars.','还没有愿望，写下第一个送给星星吧。','Aún no hay deseos. Escribe el primero y envíalo a las estrellas.'],
+'ยังไม่มีแคปซูล ลองฝากข้อความแรกไว้ได้เลย':['No capsules yet. Leave your first message.','还没有胶囊，留下第一条留言吧。','Aún no hay cápsulas. Deja tu primer mensaje.'],
+'เปิดได้แล้ว':['Ready to open','可以打开了','Lista para abrir'],'ล็อกจนถึง':['Locked until','锁定至','Bloqueada hasta'],'ซ่อน':['Hide','隐藏','Ocultar'],'เปิดอ่าน':['Open','打开阅读','Abrir'],'ลบ':['Delete','删除','Eliminar'],'แก้ไข':['Edit','编辑','Editar'],'บันทึกเป็นการ์ด':['Save as card','保存为卡片','Guardar como tarjeta'],
+'เขียนอย่างน้อยหนึ่งหัวข้อก่อนบันทึก':['Write at least one section before saving.','请至少写一个部分再保存。','Escribe al menos una sección antes de guardar.'],'บันทึกจดหมายแล้ว':['Letter saved.','信已保存。','Carta guardada.'],'ยังไม่มีจดหมายที่บันทึกไว้':['No saved letter yet.','还没有已保存的信。','Aún no hay carta guardada.'],
+'ยังไม่มีเนื้อหาให้ดาวน์โหลด เขียนจดหมายก่อนนะ':['Nothing to download yet. Write your letter first.','还没有可下载的内容，请先写信。','Aún no hay nada que descargar. Escribe tu carta primero.'],'กำลังสร้างไฟล์ PDF…':['Creating your PDF…','正在生成 PDF…','Creando tu PDF…'],
+'สร้าง PDF ไม่สำเร็จ ลองใหม่อีกครั้ง':['Could not create the PDF. Please try again.','PDF 生成失败，请重试。','No se pudo crear el PDF. Inténtalo de nuevo.'],'บันทึกไฟล์ PDF แล้ว':['PDF saved.','PDF 已保存。','PDF guardado.'],
+'ดาวน์โหลดไม่สำเร็จ ลองใหม่อีกครั้ง':['Download failed. Please try again.','下载失败，请重试。','La descarga falló. Inténtalo de nuevo.'],'เบราว์เซอร์นี้ดาวน์โหลดไฟล์ไม่ได้':['This browser cannot download files.','此浏览器无法下载文件。','Este navegador no puede descargar archivos.'],
+'เขียนจดหมายก่อน แล้วค่อยปล่อยความทรงจำ':['Write your letter first, then release your memories.','请先写信，再释放回忆。','Escribe tu carta primero y luego libera tus recuerdos.'],'กำลังปล่อยความทรงจำ…':['Releasing your memories…','正在释放你的回忆…','Liberando tus recuerdos…'],
+'ความทรงจำของคุณกลายเป็นดวงดาวแล้ว ✦':['Your memories have become stars ✦','你的回忆已化作星星 ✦','Tus recuerdos se han vuelto estrellas ✦'],
+'เขียนคำอธิษฐานก่อนส่งขึ้นดวงดาว':['Write a wish before sending it.','请先写下愿望再发送。','Escribe un deseo antes de enviarlo.'],'คำอธิษฐานของคุณถูกส่งขึ้นดวงดาวแล้ว':['Your wish is on its way to the stars.','你的愿望已送往星空。','Tu deseo viaja hacia las estrellas.'],
+'พิมพ์เป้าหมายก่อนเพิ่ม':['Type a goal first.','请先输入目标。','Escribe una meta primero.'],'เพิ่มเป้าหมายได้สูงสุด 50 ข้อ':['You can add up to 50 goals.','最多可添加 50 个目标。','Puedes añadir hasta 50 metas.'],
+'เขียนข้อความก่อนผนึกแคปซูล':['Write a message before sealing.','请先写留言再封存。','Escribe un mensaje antes de sellar.'],'เลือกวันที่ในอนาคตสำหรับเปิดแคปซูล':['Pick a future date to open the capsule.','请选择一个未来的日期。','Elige una fecha futura para abrirla.'],
+'ผนึกแคปซูลแล้ว จะเปิดได้ในวันที่':['Capsule sealed. It opens on','胶囊已封存，将于以下日期开启：','Cápsula sellada. Se abrirá el'],
+'บันทึกลงเครื่องไม่ได้ ข้อมูลจะอยู่จนกว่าจะปิดหน้านี้':['Cannot save to this device. Data lasts until you close this page.','无法保存到本设备，数据只在关闭页面前有效。','No se puede guardar en el dispositivo. Los datos duran hasta cerrar la página.'],
+'อุปกรณ์นี้เปิดเสียงไม่ได้':['Sound is not available on this device.','此设备无法播放声音。','Este dispositivo no puede reproducir sonido.'],
+'เบราว์เซอร์นี้ไม่อนุญาตโหมดเต็มจอ ลองเปิดหน้านี้ในแท็บของตัวเอง':['Fullscreen is blocked here. Try opening this page in its own tab.','此处无法全屏，请在单独标签页中打开。','Aquí no se permite pantalla completa. Abre la página en su propia pestaña.'],
+'กู้คืนร่างที่ยังไม่ได้บันทึกแล้ว':['Restored your unsaved draft.','已恢复未保存的草稿。','Se restauró tu borrador sin guardar.'],'ลบจดหมายแล้ว':['Letter deleted.','信已删除。','Carta eliminada.'],'ล้างข้อมูลทั้งหมดแล้ว':['All data cleared.','所有数据已清除。','Todos los datos se borraron.'],
+'ส่งออกข้อมูลสำรองแล้ว':['Backup exported.','备份已导出。','Copia exportada.'],'นำเข้าข้อมูลสำรองแล้ว':['Backup imported.','备份已导入。','Copia importada.'],'ไฟล์สำรองไม่ถูกต้อง หรือใหญ่เกินไป':['Invalid or oversized backup file.','备份文件无效或过大。','Archivo de copia no válido o demasiado grande.'],
+'บันทึกการ์ดแล้ว':['Card saved.','卡片已保存。','Tarjeta guardada.'],'แก้ข้อความ แล้วกดบันทึกอีกครั้ง':['Edit the text, then save again.','修改文字后再次保存。','Edita el texto y vuelve a guardar.'],
+'ดวงดาวทุกดวงเคยเป็นความมืดที่กล้าส่องแสง':['Every star was once darkness that dared to shine.','每一颗星星都曾是敢于发光的黑暗。','Cada estrella fue una vez oscuridad que se atrevió a brillar.'],
+'ปีใหม่ไม่ต้องสมบูรณ์แบบ แค่เริ่มต้นด้วยใจที่เบาลง':['A new year needn’t be perfect. Just begin with a lighter heart.','新的一年不必完美，带着轻盈的心开始就好。','Un año nuevo no tiene que ser perfecto. Empieza con el corazón más ligero.'],
+'ขอบคุณตัวเองที่ยังเดินมาถึงตรงนี้':['Thank yourself for making it this far.','谢谢自己一路走到这里。','Agradécete haber llegado hasta aquí.'],'สิ่งดี ๆ กำลังเดินทางมาหาคุณ':['Good things are on their way to you.','美好的事物正向你走来。','Cosas buenas van en camino hacia ti.'],'ทุกคืนที่มืด ล้วนมีดาวรออยู่':['Every dark night has stars waiting.','每个黑夜都有星星在等候。','Cada noche oscura tiene estrellas esperando.'],
+'ขอให้ปี 2027 ใจดีกับฉัน และฉันใจดีกับตัวเองมากขึ้น':['May 2027 be kind to me, and may I be kinder to myself.','愿 2027 年善待我，也愿我更善待自己。','Que 2027 sea amable conmigo y yo más amable conmigo mismo.'],
+'ขอให้สุขภาพแข็งแรง นอนหลับสนิท และตื่นมาพร้อมรอยยิ้ม':['May I be healthy, sleep deeply and wake up smiling.','愿我身体健康，睡得安稳，微笑醒来。','Que tenga salud, duerma profundo y despierte sonriendo.'],
+'ขอให้ได้เจอโอกาสที่ใช่ในเวลาที่พอดี':['May the right opportunity find me at the right time.','愿合适的机会在恰当的时刻出现。','Que la oportunidad adecuada llegue en el momento justo.'],
+'ขอให้คนที่ฉันรักปลอดภัยและมีความสุข':['May the people I love be safe and happy.','愿我爱的人平安快乐。','Que las personas que amo estén a salvo y felices.'],
+'ขอให้กล้าเริ่มสิ่งที่ผัดมานาน':['May I dare to start what I have put off for so long.','愿我有勇气开始拖了很久的事。','Que me atreva a empezar lo que llevo tiempo aplazando.'],
+'ขอให้การเงินมั่นคง และมีเหลือไว้ทำสิ่งที่รัก':['May my finances be steady, with enough left for what I love.','愿财务稳健，还有余力做喜欢的事。','Que mis finanzas sean estables y sobre para lo que amo.'],
+'ขอให้ได้เดินทางไปที่ที่ใจฝัน':['May I travel to the places I dream of.','愿我去到心之所向的地方。','Que viaje a los lugares con los que sueño.'],
+'ขอให้มีมิตรภาพดี ๆ เข้ามาเติมเต็มชีวิต':['May good friendships come to fill my life.','愿美好的友谊充实我的生活。','Que buenas amistades vengan a llenar mi vida.'],
+'ขอให้ความเหนื่อยล้าทุกครั้งกลายเป็นแรงใจ':['May every bout of exhaustion become strength.','愿每一次疲惫都化作力量。','Que cada cansancio se convierta en fuerza.'],
+'ขอให้ได้ทำงานที่ภูมิใจและมีเวลาพักอย่างพอเพียง':['May I do work I am proud of and have enough time to rest.','愿我从事引以为傲的工作，并有足够时间休息。','Que haga un trabajo del que me enorgullezca y tenga tiempo para descansar.'],
+'ขอให้ความฝันเล็ก ๆ ได้เป็นจริงทีละข้อ':['May small dreams come true one by one.','愿小小的梦想一个个成真。','Que los pequeños sueños se cumplan uno a uno.'],
+'ขอให้ใจสงบ แม้โลกจะวุ่นวาย':['May my heart stay calm, even when the world is not.','愿世界纷扰，我心依然平静。','Que mi corazón esté en calma aunque el mundo no lo esté.']};
+const tr=k=>{const i=['en','zh','es'].indexOf(lang);return i<0?k:(T[k]&&T[k][i])||k};
+function applyLang(){document.documentElement.lang=lang;
+  $$('body *').forEach(e=>{if(e.children.length||e.tagName==='SCRIPT'||e.tagName==='STYLE')return;const k=e.dataset.k||e.textContent.trim();if(T[k]){e.dataset.k=k;e.textContent=tr(k)}});
+  $$('[placeholder]').forEach(e=>{const k=e.dataset.pk||e.placeholder;if(T[k]){e.dataset.pk=k;e.placeholder=tr(k)}})}
+function setLang(l){if(!LOC[l])l='en';lang=l;store.set('lang',l);seg=window.Intl&&Intl.Segmenter?new Intl.Segmenter(l,{granularity:'word'}):null;$('#lang').value=l;applyLang();musicLbl();renderWall();renderGoals();renderCaps();const L=savedLetter();if(!$('#lread').hidden&&L)renderRead(L)}
+function initLang(){const s=store.get('lang',null);return LOC[s]?s:({th:'th',zh:'zh',es:'es'})[(navigator.language||'').slice(0,2)]||'en'}
+
+/* ===== Storage (LocalStorage + in-memory fallback, validated) ===== */
+const mem={};let warned=false;
+const store={
+  get(k,d){try{const v=localStorage.getItem('h27:'+k);if(v!==null)return JSON.parse(v)}catch(e){}return k in mem?mem[k]:d},
+  set(k,v){mem[k]=v;try{localStorage.setItem('h27:'+k,JSON.stringify(v));return true}catch(e){if(!warned){warned=true;toast('บันทึกลงเครื่องไม่ได้ ข้อมูลจะอยู่จนกว่าจะปิดหน้านี้')}return false}}
+};
+const list=k=>{const a=store.get(k,[]);return Array.isArray(a)?a.filter(x=>x&&typeof x.t==='string'&&x.id):[]};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+
+/* ===== Canvas: galaxy, stars, shooting stars, fireworks, confetti, release ===== */
+const bg=$('#bg'),fx=$('#fx'),b=bg.getContext('2d'),g=fx.getContext('2d');
+let W,H,stars=[],shoots=[];const rk=[],sp=[],cf=[],wd=[];
+function size(){const D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;[bg,fx].forEach(c=>{c.width=W*D;c.height=H*D});b.setTransform(D,0,0,D,0,0);g.setTransform(D,0,0,D,0,0)}
+function mkStars(){const keep=stars.filter(s=>s.big);stars=keep.concat(Array.from({length:Math.min(220,W*H/6000|0)},()=>({x:R(0,W),y:R(0,H),r:R(.4,1.6),p:R(0,6.3),s:R(.5,2.2),c:pick(['#fff','#cfe3ff','#d9c8ff','#aee6ff'])})))}
+function shoot(n=1){for(let i=0;i<n;i++)setTimeout(()=>shoots.push({x:R(W*.3,W*1.05),y:R(-20,H*.35),vx:-R(9,15),vy:R(5,9),l:1}),i*220)}
+function rocket(x=R(W*.08,W*.92)){rk.push({x,y:H,ty:R(H*.12,H*.5),vy:-R(11,15),h:R(0,360)})}
+function fire(n=6){for(let i=0;i<n;i++)setTimeout(rocket,i*260)}
+function boom(x,y,h){for(let i=0;i<72;i++){const a=i/72*6.283,v=R(1.5,6.5);sp.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,h:h+R(-25,25)})}pop()}
+function confetti(n=140){for(let i=0;i<n;i++)cf.push({x:R(0,W),y:R(-H*.3,-10),vx:R(-1.5,1.5),vy:R(2,5),r:R(0,6.3),vr:R(-.2,.2),w:R(6,11),h:R(4,8),c:`hsl(${pick([260,280,200,190,320,45])} 90% 70%)`})}
+function star4(c,x,y,r){c.beginPath();c.moveTo(x,y-r);c.quadraticCurveTo(x,y,x+r,y);c.quadraticCurveTo(x,y,x,y+r);c.quadraticCurveTo(x,y,x-r,y);c.quadraticCurveTo(x,y,x,y-r);c.fill()}
+function frame(t){
+  b.clearRect(0,0,W,H);
+  for(const s of stars){b.globalAlpha=RM?.8:Math.max(.08,.5+.5*Math.sin(t/1000*s.s+s.p));b.fillStyle=s.c;b.shadowBlur=s.big?14:0;b.shadowColor='#bfa8ff';b.beginPath();b.arc(s.x,s.y,s.r,0,6.283);b.fill()}
+  b.shadowBlur=0;b.globalAlpha=1;
+  if(!RM&&Math.random()<.004)shoot();
+  for(let i=shoots.length;i--;){const s=shoots[i],gr=b.createLinearGradient(s.x,s.y,s.x-s.vx*7,s.y-s.vy*7);gr.addColorStop(0,`rgba(255,255,255,${s.l})`);gr.addColorStop(1,'rgba(120,160,255,0)');b.strokeStyle=gr;b.lineWidth=2;b.beginPath();b.moveTo(s.x,s.y);b.lineTo(s.x-s.vx*7,s.y-s.vy*7);b.stroke();s.x+=s.vx;s.y+=s.vy;s.l-=.012;if(s.l<=0)shoots.splice(i,1)}
+  g.clearRect(0,0,W,H);g.globalCompositeOperation='lighter';
+  for(let i=rk.length;i--;){const r=rk[i];r.y+=r.vy;r.vy*=.985;g.fillStyle=`hsl(${r.h} 100% 75%)`;g.fillRect(r.x-1.5,r.y,3,12);if(r.y<=r.ty||r.vy>-2.4){boom(r.x,r.y,r.h);rk.splice(i,1)}}
+  for(let i=sp.length;i--;){const s=sp[i];s.vx*=.975;s.vy=s.vy*.975+.06;s.x+=s.vx;s.y+=s.vy;s.l-=.014;if(s.l<=0){sp.splice(i,1);continue}g.strokeStyle=`hsla(${s.h},100%,68%,${s.l})`;g.lineWidth=2;g.beginPath();g.moveTo(s.x,s.y);g.lineTo(s.x-s.vx*2.5,s.y-s.vy*2.5);g.stroke()}
+  g.globalCompositeOperation='source-over';
+  for(let i=cf.length;i--;){const c=cf[i];c.x+=c.vx+Math.sin(c.y/40);c.y+=c.vy;c.r+=c.vr;if(c.y>H+20){cf.splice(i,1);continue}g.save();g.translate(c.x,c.y);g.rotate(c.r);g.fillStyle=c.c;g.fillRect(-c.w/2,-c.h/2,c.w,c.h);g.restore()}
+  for(let i=wd.length;i--;){const w=wd[i];w.a+=1/(60*w.d);if(w.a<0)continue;
+    w.x+=w.vx+Math.sin(w.a*9+w.ph)*.35;w.y+=w.vy;const p=w.a,tA=1-clamp((p-.15)/.35),sA=clamp((p-.35)/.3);
+    if(tA>0&&w.t){g.globalAlpha=tA;g.fillStyle='#f2f0ff';g.font=`300 ${w.f}px Prompt,sans-serif`;g.textAlign='center';g.fillText(w.t,w.x,w.y)}
+    if(sA>0){g.globalAlpha=sA;g.fillStyle='#fff';g.shadowBlur=18;g.shadowColor='#9fb4ff';star4(g,w.x,w.y,w.r*(1+.3*Math.sin(p*20)));g.shadowBlur=0}
+    g.globalAlpha=1;
+    if(p>=1){if(stars.length<420&&w.y>0)stars.push({x:w.x,y:w.y,r:R(1.3,2.4),p:R(0,6),s:R(.6,1.5),c:'#fff',big:true});wd.splice(i,1)}}
+  requestAnimationFrame(frame)
+}
+
+/* ===== Audio (synth, no external files) ===== */
+let ac,master,snd=false,mt;
+const audio=()=>{if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.5;master.connect(ac.destination)}if(ac.state==='suspended')ac.resume();return ac};
+function tone(f,t0,dur,vol,type='sine'){const t=ac.currentTime+t0,o=ac.createOscillator(),n=ac.createGain();o.type=type;o.frequency.value=f;n.gain.setValueAtTime(0,t);n.gain.linearRampToValueAtTime(vol,t+Math.min(1.5,dur/3));n.gain.linearRampToValueAtTime(0,t+dur);o.connect(n);n.connect(master);o.start(t);o.stop(t+dur+.1)}
+const CH=[[220,261.6,329.6],[174.6,220,261.6],[261.6,329.6,392],[196,246.9,293.7]];
+function pad(i){CH[i%4].forEach(f=>tone(f,0,6,.05));tone(pick([784,880,988,1175,1319]),R(0,3),2.5,.03,'triangle')}
+function pop(){if(!snd||!ac)return;const n=ac.sampleRate*.25|0,buf=ac.createBuffer(1,n,ac.sampleRate),d=buf.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n)**3;const s=ac.createBufferSource(),f=ac.createBiquadFilter(),n2=ac.createGain();f.type='lowpass';f.frequency.value=900;n2.gain.value=.12;s.buffer=buf;s.connect(f);f.connect(n2);n2.connect(master);s.start()}
+function setSound(on){const bt=$('#bMusic');clearInterval(mt);snd=on;
+  if(on){try{audio();let i=0;pad(i++);mt=setInterval(()=>pad(i++),4500)}catch(e){snd=false;toast('อุปกรณ์นี้เปิดเสียงไม่ได้')}}
+  bt.setAttribute('aria-pressed',snd);musicLbl()}
+
+/* ===== Countdown & New Year transition ===== */
+let reached=false,preview=false,amb;
+function setNum(id,v){const e=$('#'+id),s=String(v).padStart(2,'0');if(e.textContent!==s){e.textContent=s;e.classList.remove('p');void e.offsetWidth;e.classList.add('p')}}
+function tick(){const diff=TARGET-Date.now();
+  if(diff<=0){if(!reached){reached=true;celebrate()}return}
+  const s=diff/1000|0;setNum('d',s/86400|0);setNum('h',s%86400/3600|0);setNum('m',s%3600/60|0);setNum('s',s%60)}
+function celebrate(){
+  $('#count').classList.add('new');$('#ov').classList.add('on');$('#ovClose').focus({preventScroll:true});
+  let n=0;const iv=setInterval(()=>{rocket();rocket();if(++n>40)clearInterval(iv)},280);
+  confetti(220);setTimeout(()=>confetti(160),1800);setTimeout(()=>confetti(160),4200);
+  if(snd)[523,659,784,1047,1319,1568].forEach((f,i)=>tone(f,i*.14,1.6,.12,'triangle'));
+  clearInterval(amb);if(reached)amb=setInterval(()=>rocket(),3000)}
+function closeOv(){$('#ov').classList.remove('on');if(preview&&!reached){preview=false;$('#count').classList.remove('new');clearInterval(amb)}}
+
+/* ===== Surprise / Fullscreen ===== */
+const QUOTES=['ดวงดาวทุกดวงเคยเป็นความมืดที่กล้าส่องแสง','ปีใหม่ไม่ต้องสมบูรณ์แบบ แค่เริ่มต้นด้วยใจที่เบาลง','ขอบคุณตัวเองที่ยังเดินมาถึงตรงนี้','สิ่งดี ๆ กำลังเดินทางมาหาคุณ','ทุกคืนที่มืด ล้วนมีดาวรออยู่'];
+function surprise(){const k=Math.random()*4|0;if(k===0)fire(5);else if(k===1)confetti(160);else if(k===2)shoot(7);else{rocket();confetti(60);shoot(3)}toast(pick(QUOTES))}
+async function fullscreen(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){toast('เบราว์เซอร์นี้ไม่อนุญาตโหมดเต็มจอ ลองเปิดหน้านี้ในแท็บของตัวเอง')}}
+
+/* ===== Navigation ===== */
+const V=['count','goodbye','hello','capsule'];
+function show(id){if(!V.includes(id))id='count';V.forEach(v=>$('#v-'+v).classList.toggle('on',v===id));$$('.tabs .btn').forEach(x=>x.setAttribute('aria-current',x.dataset.v===id));try{history.replaceState(null,'','#'+id)}catch(e){}scrollTo(0,0)}
+
+/* ===== GOODBYE 2026 ===== */
+const Q=[['thanks','สิ่งที่อยากขอบคุณในปี 2026','ขอบคุณสำหรับ…'],['best','ความทรงจำที่ดีที่สุด','วันที่ยิ้มได้เต็มหัวใจ…'],['hard','เรื่องยาก ๆ ที่ผ่านมา','สิ่งที่ผ่านมาได้แล้ว…'],['people','บุคคลที่อยากขอบคุณ','ขอบคุณที่อยู่ข้างกัน…'],['past','ข้อความถึงตัวเองในอดีต','ถึงฉันในวันที่ 1 มกราคม 2026…'],['letgo','สิ่งที่อยากปล่อยวาง','ฉันขอวางสิ่งนี้ไว้ตรงนี้…'],['last','ข้อความสุดท้ายก่อนบอกลาปี 2026','ลาก่อน 2026…']];
+const lf=$('#lform');
+Q.forEach(([k,t,p])=>lf.append(el('label',{className:'fld'},el('span',{textContent:t}),el('textarea',{id:'q-'+k,rows:3,maxLength:1500,placeholder:p}))));
+const savedLetter=()=>{const L=store.get('letter',null);return L&&typeof L==='object'&&L.f&&typeof L.f==='object'?L:null};
+const vals=()=>Object.fromEntries(Q.map(([k])=>[k,$('#q-'+k).value.trim().slice(0,1500)]));
+const has=o=>Object.values(o).some(Boolean);
+const fill=f=>Q.forEach(([k])=>{$('#q-'+k).value=typeof f[k]==='string'?f[k].slice(0,1500):''});
+function mode(m){const rd=m==='read';$('#lform').hidden=rd;$('#lread').hidden=!rd;$('#bSave').hidden=rd;$('#bRead').hidden=rd;$('#bEdit').hidden=!rd}
+function renderRead(L){const r=$('#lread');r.replaceChildren(el('h3',{textContent:tr('ถึงปี 2026 ที่รัก')}));
+  Q.forEach(([k,t])=>{const v=L.f[k];if(typeof v==='string'&&v)r.append(el('section',{},el('h4',{textContent:tr(t)}),el('p',{textContent:v})))});
+  if(Number.isFinite(L.at))r.append(el('small',{textContent:tr('บันทึกเมื่อ')+' '+new Date(L.at).toLocaleString(LOC[lang])}))}
+function saveLetter(){const f=vals();if(!has(f))return toast('เขียนอย่างน้อยหนึ่งหัวข้อก่อนบันทึก');if(store.set('letter',{v:1,f,at:Date.now()})){store.set('draft',null);toast('บันทึกจดหมายแล้ว')}}
+function readLetter(){const L=savedLetter();if(!L||!has(L.f))return toast('ยังไม่มีจดหมายที่บันทึกไว้');fill(L.f);renderRead(L);mode('read')}
+function title(x,s,X,Y,sz,mid){const f1=`italic 300 ${sz}px "Cormorant Garamond",Prompt,serif`,f2=`400 ${sz*.92}px Prompt,sans-serif`,ps=s.split(/(\d+)/).filter(Boolean),w=ps.map(p=>{x.font=/\d/.test(p)?f2:f1;return x.measureText(p).width}),al=x.textAlign;let cx=mid?X-w.reduce((a,b)=>a+b,0)/2:X;x.textAlign='left';ps.forEach((p,i)=>{x.font=/\d/.test(p)?f2:f1;x.fillText(p,cx,Y);cx+=w[i]});x.textAlign=al}
+function wrap(x,text,max){const out=[];text.split('\n').forEach(p=>{let ws=seg?[...seg.segment(p)].map(s=>s.segment):[...p];ws=ws.flatMap(w=>x.measureText(w).width>max?[...w]:[w]);let ln='';for(const w of ws){if(ln&&x.measureText(ln+w).width>max){out.push(ln.trimEnd());ln=w.trimStart()}else ln+=w}out.push(ln)});return out}
+function pages(f){const w=1190,h=1684,m=110,out=[];let x,y;
+  const np=()=>{const c=document.createElement('canvas');c.width=w;c.height=h;x=c.getContext('2d');const gr=x.createLinearGradient(0,0,w,h);gr.addColorStop(0,'#1a1250');gr.addColorStop(.55,'#101a5e');gr.addColorStop(1,'#07061a');x.fillStyle=gr;x.fillRect(0,0,w,h);x.fillStyle='#fff';for(let i=0;i<140;i++){x.globalAlpha=R(.2,.9);x.beginPath();x.arc(R(0,w),R(0,h),R(.6,2),0,6.3);x.fill()}x.globalAlpha=1;y=m;out.push(c)};
+  const body=()=>{x.font='300 30px Prompt,sans-serif';x.fillStyle='#f2f0ff'};
+  np();x.fillStyle='#e8dcff';title(x,tr('Goodbye 2026'),m,y+60,80);y+=140;
+  Q.forEach(([k,t])=>{const v=f[k];if(!v)return;if(y+160>h-m)np();x.font='400 34px Prompt,sans-serif';x.fillStyle='#8fd8ff';x.fillText('✦ '+tr(t),m,y+34);y+=64;body();
+    for(const l of wrap(x,v,w-2*m)){if(y+52>h-m){np();body()}x.fillText(l,m,y+30);y+=52}y+=38});
+  return out.map(c=>{const bin=atob(c.toDataURL('image/jpeg',.9).split(',')[1]),by=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)by[i]=bin.charCodeAt(i);return{bytes:by,w,h}})}
+function makePdf(js){const enc=new TextEncoder(),ch=[],off=[];let len=0;
+  const push=d=>{const u=typeof d==='string'?enc.encode(d):d;ch.push(u);len+=u.length};
+  const obj=(id,fn)=>{off[id]=len;push(id+' 0 obj\n');fn();push('\nendobj\n')},n=js.length;
+  push('%PDF-1.4\n');obj(1,()=>push('<</Type/Catalog/Pages 2 0 R>>'));
+  obj(2,()=>push(`<</Type/Pages/Count ${n}/Kids [${js.map((_,i)=>(3+3*i)+' 0 R').join(' ')}]>>`));
+  js.forEach((j,i)=>{const p=3+3*i,c='q 595 0 0 842 0 0 cm /Im0 Do Q';
+    obj(p,()=>push(`<</Type/Page/Parent 2 0 R/MediaBox [0 0 595 842]/Resources<</XObject<</Im0 ${p+2} 0 R>>>>/Contents ${p+1} 0 R>>`));
+    obj(p+1,()=>push(`<</Length ${c.length}>>\nstream\n${c}\nendstream`));
+    obj(p+2,()=>{push(`<</Type/XObject/Subtype/Image/Width ${j.w}/Height ${j.h}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${j.bytes.length}>>\nstream\n`);push(j.bytes);push('\nendstream')})});
+  const xr=len,tot=3+3*n;push(`xref\n0 ${tot}\n0000000000 65535 f \n`);for(let i=1;i<tot;i++)push(String(off[i]).padStart(10,'0')+' 00000 n \n');
+  push(`trailer\n<</Size ${tot}/Root 1 0 R>>\nstartxref\n${xr}\n%%EOF`);return new Blob(ch,{type:'application/pdf'})}
+async function downloadPdf(){const f=vals();if(!has(f))return toast('ยังไม่มีเนื้อหาให้ดาวน์โหลด เขียนจดหมายก่อนนะ');
+  toast('กำลังสร้างไฟล์ PDF…');
+  try{await Promise.all([document.fonts.load('300 30px Prompt'),document.fonts.load('400 34px Prompt'),document.fonts.load('italic 300 80px "Cormorant Garamond"')])}catch(e){}
+  let blob;try{blob=makePdf(pages(f))}catch(e){return toast('สร้าง PDF ไม่สำเร็จ ลองใหม่อีกครั้ง')}
+  saveFile('goodbye-2026-letter.pdf',blob,'บันทึกไฟล์ PDF แล้ว')}
+async function saveFile(name,blob,ok){let d=null;try{d=window.claude?await window.claude.use('downloads'):null}catch(e){}
+  if(d){try{await d.save({filename:name,data:blob});toast(ok)}catch(e){if(!e||e.code!=='declined')toast('ดาวน์โหลดไม่สำเร็จ ลองใหม่อีกครั้ง')}}
+  else{try{const a=el('a',{href:URL.createObjectURL(blob),download:name});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}catch(e){toast('เบราว์เซอร์นี้ดาวน์โหลดไฟล์ไม่ได้')}}}
+function release(){const f=vals();if(!has(f))return toast('เขียนจดหมายก่อน แล้วค่อยปล่อยความทรงจำ');
+  let words=[];Object.values(f).forEach(v=>(seg?[...seg.segment(v)].filter(s=>s.isWordLike).map(s=>s.segment):v.split(/\s+/)).forEach(w=>{if(w.length>1)words.push(w.slice(0,18))}));
+  words=words.sort(()=>Math.random()-.5).slice(0,Math.min(words.length,55));
+  const mk=t=>wd.push({t,x:R(W*.06,W*.94),y:R(H*.35,H*.95),vx:R(-.3,.3),vy:-R(.5,1.3),a:-R(0,.45),d:R(5,7.5),f:R(18,30),r:R(3,6),ph:R(0,6)});
+  words.forEach(mk);for(let i=0;i<18;i++)mk('');
+  show('goodbye');toast('กำลังปล่อยความทรงจำ…');shoot(3);
+  setTimeout(()=>toast('ความทรงจำของคุณกลายเป็นดวงดาวแล้ว ✦'),8200)}
+
+/* ===== HELLO 2027 ===== */
+const WISHES=['ขอให้ปี 2027 ใจดีกับฉัน และฉันใจดีกับตัวเองมากขึ้น','ขอให้สุขภาพแข็งแรง นอนหลับสนิท และตื่นมาพร้อมรอยยิ้ม','ขอให้ได้เจอโอกาสที่ใช่ในเวลาที่พอดี','ขอให้คนที่ฉันรักปลอดภัยและมีความสุข','ขอให้กล้าเริ่มสิ่งที่ผัดมานาน','ขอให้การเงินมั่นคง และมีเหลือไว้ทำสิ่งที่รัก','ขอให้ได้เดินทางไปที่ที่ใจฝัน','ขอให้มีมิตรภาพดี ๆ เข้ามาเติมเต็มชีวิต','ขอให้ความเหนื่อยล้าทุกครั้งกลายเป็นแรงใจ','ขอให้ได้ทำงานที่ภูมิใจและมีเวลาพักอย่างพอเพียง','ขอให้ความฝันเล็ก ๆ ได้เป็นจริงทีละข้อ','ขอให้ใจสงบ แม้โลกจะวุ่นวาย'];
+let wishes=list('wishes'),goals=list('goals'),caps=list('caps'),curGen='';
+function renderWall(){const w=$('#wall');w.replaceChildren();if(!wishes.length)return w.append(el('p',{className:'empty',textContent:tr('ยังไม่มีคำอธิษฐาน เขียนข้อแรกแล้วส่งขึ้นดวงดาวได้เลย')}));
+  wishes.forEach((x,i)=>{const n=el('figure',{className:'note'},el('p',{textContent:x.t}),el('small',{textContent:Number.isFinite(x.at)?new Date(x.at).toLocaleDateString(LOC[lang]):''}),el('div',{className:'nacts'},ab('edit','✎','แก้ไข',x.id),ab('card','⬇','บันทึกเป็นการ์ด',x.id),ab('share','↗','แชร์ไป Instagram',x.id),ab('del','×','ลบ',x.id)));n.style.setProperty('--r',((i*37%7)-3)*.6+'deg');w.append(n)})}
+function addWish(){const t=$('#wish').value.trim().slice(0,280);if(!t)return toast('เขียนคำอธิษฐานก่อนส่งขึ้นดวงดาว');
+  if(editW){wishes=wishes.map(w=>w.id===editW?{...w,t}:w);editW=null}else{wishes.unshift({id:uid(),t,at:Date.now()});wishes=wishes.slice(0,100)}store.set('wishes',wishes);$('#wish').value='';renderWall();shoot(2);rocket();toast('คำอธิษฐานของคุณถูกส่งขึ้นดวงดาวแล้ว')}
+function genWish(){let w;do{w=pick(WISHES)}while(w===curGen&&WISHES.length>1);curGen=w;$('#gen').dataset.k=w;$('#gen').textContent=tr(w);$('#bUse').hidden=false;shoot()}
+function renderGoals(){const u=$('#goals');u.replaceChildren();
+  goals.forEach(x=>{const id='g-'+x.id;u.append(el('li',{className:x.done?'done':''},el('input',{type:'checkbox',id,checked:!!x.done,'data-id':x.id}),el('label',{htmlFor:id,textContent:x.t}),ab('edit','✎','แก้ไข',x.id),ab('del','×','ลบ',x.id)))});
+  $('#gstat').textContent=goals.length?tr('สำเร็จแล้ว {a} จาก {b} ข้อ').replace('{a}',goals.filter(x=>x.done).length).replace('{b}',goals.length):tr('ยังไม่มีเป้าหมาย เพิ่มข้อแรกได้เลย')}
+function addGoal(){const t=$('#goal').value.trim().slice(0,120);if(!t)return toast('พิมพ์เป้าหมายก่อนเพิ่ม');if(goals.length>=50)return toast('เพิ่มเป้าหมายได้สูงสุด 50 ข้อ');
+  if(editG){goals=goals.map(x=>x.id===editG?{...x,t}:x);editG=null}else goals.push({id:uid(),t,done:false});store.set('goals',goals);$('#goal').value='';renderGoals()}
+
+/* ===== Time Capsule ===== */
+const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const opened=new Set();
+function renderCaps(){const u=$('#caps');u.replaceChildren();if(!caps.length)return u.append(el('p',{className:'empty',textContent:tr('ยังไม่มีแคปซูล ลองฝากข้อความแรกไว้ได้เลย')}));
+  caps.forEach(c=>{const ok=typeof c.open==='string'&&c.open<=today(),show_=ok&&opened.has(c.id);
+    u.append(el('li',{style:'flex-wrap:wrap'},
+      el('label',{style:'cursor:default',textContent:tr(ok?'เปิดได้แล้ว':'ล็อกจนถึง')+(ok?' · ':' ')+c.open}),
+      ok?el('button',{type:'button',className:'btn ghost','data-act':'open','data-id':c.id,textContent:tr(show_?'ซ่อน':'เปิดอ่าน')}):'',
+      el('button',{type:'button',className:'x','aria-label':tr('ลบ'),'data-act':'del','data-id':c.id,textContent:'×'}),
+      show_?el('p',{style:'flex-basis:100%;margin:.3em 0;white-space:pre-wrap;overflow-wrap:anywhere',textContent:c.t}):''))})}
+function seal(){const t=$('#ctext').value.trim().slice(0,1500),d=$('#cdate').value;if(!t)return toast('เขียนข้อความก่อนผนึกแคปซูล');
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||d<=today())return toast('เลือกวันที่ในอนาคตสำหรับเปิดแคปซูล');
+  caps.push({id:uid(),t,open:d,at:Date.now()});store.set('caps',caps);$('#ctext').value='';renderCaps();confetti(60);toast('ผนึกแคปซูลแล้ว จะเปิดได้ในวันที่',d)}
+
+/* ===== Wire up every control ===== */
+$('#bMusic').onclick=()=>setSound(!snd);
+$('#bSurprise').onclick=surprise;
+$('#bFire').onclick=()=>fire(7);
+$('#bConf').onclick=()=>confetti(180);
+$('#bFull').onclick=fullscreen;
+$('#bPrev').onclick=()=>{show('count');preview=true;celebrate()};
+$('#ovClose').onclick=closeOv;
+addEventListener('keydown',e=>{if(e.key==='Escape')closeOv()});
+document.addEventListener('fullscreenchange',()=>{{const k=document.fullscreenElement?'⛶ Exit Fullscreen':'⛶ Fullscreen',b=$('#bFull');b.dataset.k=k;b.textContent=tr(k)}});
+$$('.tabs .btn').forEach(x=>x.onclick=()=>show(x.dataset.v));
+$$('[data-go]').forEach(x=>x.onclick=()=>show(x.dataset.go));
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+$('#bSave').onclick=saveLetter;$('#bRead').onclick=readLetter;
+$('#bEdit').onclick=()=>mode('edit');$('#bPdf').onclick=downloadPdf;$('#bRelease').onclick=release;
+$('#bWish').onclick=addWish;$('#bGen').onclick=genWish;
+$('#bUse').onclick=()=>{$('#wish').value=tr(curGen);$('#wish').focus()};
+$('#bGoal').onclick=addGoal;$('#goal').addEventListener('keydown',e=>{if(e.key==='Enter')addGoal()});
+$('#wall').onclick=e=>{const bt=e.target.closest('[data-act]');if(!bt)return;const id=bt.dataset.id,w=wishes.find(x=>x.id===id);if(!w)return;
+  if(bt.dataset.act==='del'){wishes=wishes.filter(x=>x.id!==id);store.set('wishes',wishes);renderWall()}
+  else if(bt.dataset.act==='edit'){editW=id;$('#wish').value=w.t;$('#wish').focus();toast('แก้ข้อความ แล้วกดบันทึกอีกครั้ง')}
+  else shareCard(w.t,bt.dataset.act==='share')};
+$('#goals').onclick=e=>{const bt=e.target.closest('[data-act]'),id=(bt||e.target).dataset.id;if(!id)return;if(bt&&bt.dataset.act==='edit'){const g0=goals.find(x=>x.id===id);if(g0){editG=id;$('#goal').value=g0.t;$('#goal').focus();toast('แก้ข้อความ แล้วกดบันทึกอีกครั้ง')}return}
+  if(bt)goals=goals.filter(x=>x.id!==id);else if(e.target.type==='checkbox')goals=goals.map(x=>x.id===id?{...x,done:e.target.checked}:x);else return;
+  store.set('goals',goals);renderGoals()};
+$('#bSeal').onclick=seal;
+$('#caps').onclick=e=>{const bt=e.target.closest('[data-act]');if(!bt)return;const id=bt.dataset.id;
+  if(bt.dataset.act==='del'){caps=caps.filter(c=>c.id!==id);opened.delete(id);store.set('caps',caps)}else opened.has(id)?opened.delete(id):opened.add(id);renderCaps()};
+/* ===== Drafts, delete, backup, wish cards ===== */
+let editW=null,editG=null,dt;
+function ab(act,sym,lbl,id){return el('button',{type:'button',className:'x','aria-label':tr(lbl),title:tr(lbl),textContent:sym,'data-act':act,'data-id':id})}
+function musicLbl(){const k='♪ Music: '+(snd?'On':'Off'),bt=$('#bMusic');bt.dataset.k=k;bt.textContent=tr(k)}
+function arm(bt,fn){if(bt.dataset.arm){clearTimeout(+bt.dataset.arm);delete bt.dataset.arm;bt.textContent=tr(bt.dataset.k);return fn()}bt.textContent=tr('แตะอีกครั้งเพื่อยืนยัน');bt.dataset.arm=setTimeout(()=>{delete bt.dataset.arm;bt.textContent=tr(bt.dataset.k)},4000)}
+function loadLetter(){const L=savedLetter(),D=store.get('draft',null);
+  if(D&&D.f&&typeof D.f==='object'&&has(D.f)&&(!L||D.at>L.at)){fill(D.f);mode('edit');toast('กู้คืนร่างที่ยังไม่ได้บันทึกแล้ว')}
+  else if(L&&has(L.f)){fill(L.f);renderRead(L);mode('read')}else{fill({});mode('edit')}}
+function delLetter(){store.set('letter',null);store.set('draft',null);loadLetter();toast('ลบจดหมายแล้ว')}
+function clearAll(){['letter','draft','wishes','goals','caps'].forEach(k=>store.set(k,null));wishes=[];goals=[];caps=[];opened.clear();loadLetter();renderWall();renderGoals();renderCaps();toast('ล้างข้อมูลทั้งหมดแล้ว')}
+function exportData(){saveFile('hello-2027-backup.json',new Blob([JSON.stringify({app:'hello2027',v:1,at:Date.now(),letter:savedLetter(),wishes,goals,caps})],{type:'application/json'}),'ส่งออกข้อมูลสำรองแล้ว')}
+async function importData(e){const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{if(f.size>2e6)throw 0;const d=JSON.parse(await f.text());if(!d||d.app!=='hello2027')throw 0;
+    const ok=a=>Array.isArray(a)?a.filter(x=>x&&typeof x.t==='string'&&typeof x.id==='string').map(x=>({...x,t:x.t.slice(0,1500)})):[];
+    wishes=ok(d.wishes).slice(0,100);goals=ok(d.goals).slice(0,50);caps=ok(d.caps);
+    store.set('wishes',wishes);store.set('goals',goals);store.set('caps',caps);store.set('draft',null);
+    const lt=d.letter&&d.letter.f;if(lt&&typeof lt==='object')store.set('letter',{v:1,f:Object.fromEntries(Q.map(([k])=>[k,typeof lt[k]==='string'?lt[k].slice(0,1500):''])),at:Number.isFinite(d.letter.at)?d.letter.at:Date.now()});
+    loadLetter();renderWall();renderGoals();renderCaps();toast('นำเข้าข้อมูลสำรองแล้ว')}catch(err){toast('ไฟล์สำรองไม่ถูกต้อง หรือใหญ่เกินไป')}}
+const FMT={story:[1080,1920],post:[1080,1350]};
+async function makeCard(text,fmt){const[W2,H2]=FMT[fmt]||FMT.post,c=el('canvas',{width:W2,height:H2}),x=c.getContext('2d'),gr=x.createLinearGradient(0,0,W2,H2),st=fmt==='story';
+  gr.addColorStop(0,'#2a1a7a');gr.addColorStop(.55,'#101a5e');gr.addColorStop(1,'#07061a');x.fillStyle=gr;x.fillRect(0,0,W2,H2);
+  x.fillStyle='#fff';for(let i=0;i<220;i++){x.globalAlpha=R(.2,.9);x.beginPath();x.arc(R(0,W2),R(0,H2),R(.6,2.2),0,6.3);x.fill()}x.globalAlpha=1;
+  try{await Promise.all([document.fonts.load('300 52px Prompt'),document.fonts.load('400 36px Prompt'),document.fonts.load('italic 300 110px "Cormorant Garamond"')])}catch(e){}
+  const fam='Prompt,"PingFang SC","Microsoft YaHei",sans-serif';
+  x.textAlign='center';x.fillStyle='#c9a7ff';title(x,'HELLO 2027',W2/2,st?400:230,110,true);
+  x.fillStyle='#f2f0ff';x.font='300 52px '+fam;
+  const ls=wrap(x,text,880),y0=H2/2-ls.length*40+20;ls.forEach((l,i)=>x.fillText(l,W2/2,y0+i*80));
+  x.fillStyle='#8fd8ff';x.font='300 36px '+fam;x.fillText('#Hello2027',W2/2,H2-(st?400:150));
+  return new Promise(r=>c.toBlob(r,'image/png'))}
+async function shareCard(text,share){const fmt=$('.fmt').value;toast('กำลังสร้างการ์ด…');
+  const b=await makeCard(text,fmt);if(!b)return toast('ดาวน์โหลดไม่สำเร็จ ลองใหม่อีกครั้ง');
+  const name='hello-2027-'+fmt+'.png';
+  if(share&&navigator.canShare&&window.File){try{const f=new File([b],name,{type:'image/png'});if(navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'HELLO 2027'});return}}catch(e){if(e&&e.name==='AbortError')return}}
+  await saveFile(name,b,share?'บันทึกรูปแล้ว เปิด Instagram แล้วเลือกรูปนี้เพื่อโพสต์':'บันทึกการ์ดแล้ว')}
+$('#lang').onchange=e=>setLang(e.target.value);
+$('#bDel').onclick=e=>arm(e.currentTarget,delLetter);$('#bClear').onclick=e=>arm(e.currentTarget,clearAll);
+$('#bExport').onclick=exportData;
+$('#bShare').onclick=()=>shareCard(reached?tr('A New Chapter Begins.'):tr('อีก {n} วัน').replace('{n}',Math.max(0,Math.ceil((TARGET-Date.now())/864e5))),true);
+{const f=store.get('fmt','story');$$('.fmt').forEach(s=>{s.value=FMT[f]?f:'story';s.onchange=e=>{store.set('fmt',e.target.value);$$('.fmt').forEach(o=>o.value=e.target.value)}})}$('#bImport').onclick=()=>$('#fImp').click();$('#fImp').onchange=importData;
+lf.addEventListener('input',()=>{clearTimeout(dt);dt=setTimeout(()=>{const f=vals();if(has(f))store.set('draft',{f,at:Date.now()})},700)});
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{size();mkStars()},150)});
+
+/* ===== Init ===== */
+size();mkStars();
+const tm=new Date(Date.now()+864e5);$('#cdate').min=new Date(tm-tm.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+setLang(initLang());loadLetter();
+show(location.hash.slice(1));tick();setInterval(tick,250);requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
